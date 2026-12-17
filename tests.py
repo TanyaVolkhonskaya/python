@@ -1,15 +1,26 @@
-import unittest
+import unittest, os
 from classes import Product, Customer, Cart
 from shop import Shop
+from serialize import Storage
 
 class TestShop(unittest.TestCase):
     # Данные, с которыми работают тесты
     def setUp(self):
+        self.old_file = Storage.FILE
+        Storage.FILE = "test_shop_data.json"
+        if os.path.exists(Storage.FILE):
+            os.remove(Storage.FILE)
         self.s = Shop()
         self.s.products = {1: Product(1, "T", 100, 5, "C")}
         self.s.customers = {1: Customer(1, "U")}
         self.s.user = self.s.customers[1]
         self.s.cart = Cart()
+    def tearDown(self):
+        # Удаляем тестовый файл и возвращаем рабочий
+        if os.path.exists(Storage.FILE):
+            os.remove(Storage.FILE)
+        Storage.FILE = self.old_file
+
 # Проверка работы скидки при различных суммах заказа
     def test_discount(self):
         self.assertEqual(self.s.discount(10000), 0)

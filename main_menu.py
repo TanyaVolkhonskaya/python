@@ -31,7 +31,7 @@ class ConsoleMenu:
             for p in s.search(sort=input("Выберите сортировку: price/name: ")):
                 print(p)
         elif c == "5":
-            print("\n--- Корзина ---")
+            print("\nКорзина:")
             if not s.cart.items:
                 print("Корзина пуста.")
             else:
