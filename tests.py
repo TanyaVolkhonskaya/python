@@ -4,7 +4,7 @@ from shop import Shop
 from serialize import Storage
 
 class TestShop(unittest.TestCase):
-    # Данные, с которыми работают тесты
+    # Тестовые данные
     def setUp(self):
         self.old_file = Storage.FILE
         Storage.FILE = "test_shop_data.json"
@@ -15,22 +15,23 @@ class TestShop(unittest.TestCase):
         self.s.customers = {1: Customer(1, "U")}
         self.s.user = self.s.customers[1]
         self.s.cart = Cart()
+    # Удалние тестовых данных
     def tearDown(self):
         # Удаляем тестовый файл и возвращаем рабочий
         if os.path.exists(Storage.FILE):
             os.remove(Storage.FILE)
         Storage.FILE = self.old_file
 
-# Проверка работы скидки при различных суммах заказа
+# Проверка корректности рассчёта скидки при различных суммах заказа
     def test_discount(self):
         self.assertEqual(self.s.discount(10000), 0)
         self.assertEqual(self.s.discount(25000), 1250)
         self.assertEqual(self.s.discount(60000), 6000)
-# Корректность добавления карточки
+# Корректность добавления товара в корзину
     def test_add_cart(self):
         self.s.add_to_cart(1, 3)
         self.assertEqual(self.s.cart.items[1], 3)
-#Несуществующий товар
+# Несуществующий товар
     def test_bad_add(self):
         with self.assertRaises(ValueError):
             self.s.add_to_cart(99, 1)

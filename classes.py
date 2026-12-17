@@ -26,13 +26,22 @@ class Customer:
         self.customer_id = customer_id
         self.name = name
         self.history = []  # список ID заказов
+        self.cart = Cart()
 
     # Преобразование в словарь для JSON
     def to_dict(self):
         return {
             "customer_id": self.customer_id, "name": self.name,
-            "history": self.history
+            "history": self.history,
+            "cart": self.cart.items
         }
+
+    @classmethod
+    def from_dict(cls, data):
+        customer = cls(data["customer_id"], data["name"])
+        customer.history = data.get("history", [])
+        customer.cart.items = data.get("cart", {})
+        return customer
 
 class Order:
     # Класс Заказ: id, id покупателя, список товаров, сумма, скидка, финальная стоимость, время заказа

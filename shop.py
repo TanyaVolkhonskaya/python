@@ -15,9 +15,19 @@ class Shop:
         # создаём дефолтные данные
         if loaded is None:
             self.products = {
-                1: Product(1, "Ноутбук", 55000, 10, "Электро"),
-                2: Product(2, "Книга", 1500, 50, "Книги"),
-                3: Product(3, "Мышь", 1200, 40, "Электро")
+                1: Product(1, "Ноутбук", 55000, 10, "Электроника"),
+                2: Product(2, "Книга 'Python'", 1500, 50, "Книги"),
+                3: Product(3, "Мышь", 1200, 40, "Электроника"),
+                4: Product(4, "Смартфон", 32000, 15, "Электроника"),
+                5: Product(5, "Наушники", 4500, 20, "Электроника"),
+                6: Product(6, "Кофеварка", 8500, 5, "Бытовая техника"),
+                7: Product(7, "Рюкзак", 3000, 30, "Аксессуары"),
+                8: Product(8, "Клавиатура", 3500, 25, "Электроника"),
+                9: Product(9, "Монитор", 18000, 8, "Электроника"),
+                10: Product(10, "Флешка 64GB", 800, 100, "Электроника"),
+                11: Product(11, "Чайник", 2500, 12, "Бытовая техника"),
+                12: Product(12, "Блокнот", 300, 80, "Канцелярия"),
+                13: Product(13, "Ручка", 50, 200, "Канцелярия")
             }
             self.customers = {1: Customer(1, "Екатерина"),
                               2: Customer(2, "Татьяна")}
@@ -27,8 +37,13 @@ class Shop:
         else:
             self.products, self.customers, self.orders = loaded
 
-        self.cart = Cart()
         self.user = None
+
+    @property
+    def cart(self):
+        if self.user is None:
+            return Cart()
+        return self.user.cart
     # Метод создания скидки
     def discount(self, total):
         if total > 50000:

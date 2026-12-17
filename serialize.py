@@ -33,7 +33,7 @@ class Storage:
                 for k, v in d["products"].items()
             }
             customers = {
-                int(k): Customer(v["customer_id"], v["name"])
+                int(k): Customer.from_dict(v)
                 for k, v in d["customers"].items()
             }
             orders = [
